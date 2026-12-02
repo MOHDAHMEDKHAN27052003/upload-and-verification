@@ -16,6 +16,9 @@ export class User {
 
   @Prop({ type: [String], default: [], select: false })
   hashedRefreshTokens: string[];
+
+  @Prop({ default: '' })
+  avatarUrl: string;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
