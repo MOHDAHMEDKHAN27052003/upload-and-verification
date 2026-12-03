@@ -16,12 +16,6 @@ export class User {
 
   @Prop({ type: [String], default: [], select: false })
   hashedRefreshTokens: string[];
-
-  @Prop({ default: '' })
-  avatarUrl: string;
-
-  @Prop({ default: '', select: false })
-  avatarFileId: string;   // <-- ImageKit fileId of current avatar
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

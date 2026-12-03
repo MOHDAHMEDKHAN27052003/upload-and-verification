@@ -19,17 +19,4 @@ export class UserController {
     if (!req.user) throw new UnauthorizedException('No user found in request');
     return this.userService.getCurrentUser(req.user.userId);
   }
-
-  @Post('avatar')
-  @UseGuards(AuthGuard('jwt'))
-  @UseInterceptors(FileInterceptor('file')) // 'file' must match the form field name
-  async uploadAvatar(
-    @Req() req: RequestWithUser,
-    @UploadedFile() file: Express.Multer.File,
-  ) {
-    if (!req.user) throw new UnauthorizedException('No user found in request');
-    if (!file) throw new BadRequestException('Please select a file to upload');
-    
-    return this.userService.uploadAvatar(req.user.userId, file);
-  }
 }
