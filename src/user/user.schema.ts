@@ -19,6 +19,9 @@ export class User {
 
   @Prop({ default: '' })
   avatarUrl: string;
+
+  @Prop({ default: '', select: false })
+  avatarFileId: string;   // <-- ImageKit fileId of current avatar
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
