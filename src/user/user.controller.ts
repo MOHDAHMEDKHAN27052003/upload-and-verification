@@ -1,7 +1,6 @@
 // user.controller.ts
-import { Controller, Get, Post, UseGuards, Req, UnauthorizedException, UseInterceptors, UploadedFile, BadRequestException } from '@nestjs/common';
+import { Controller, Get, UseGuards, Req, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
-import { FileInterceptor } from '@nestjs/platform-express';
 import { Request } from 'express';
 import { UserService } from './user.service.js';
 
