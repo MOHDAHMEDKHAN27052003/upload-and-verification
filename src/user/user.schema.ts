@@ -16,6 +16,19 @@ export class User {
 
   @Prop({ type: [String], default: [], select: false })
   hashedRefreshTokens: string[];
+
+  // Store uploaded profile image info
+  @Prop({
+    type: {
+      fileId: { type: String, required: true },
+      url: { type: String, required: true },
+    },
+    _id: false,
+  })
+  profileImage?: {
+    fileId: string;
+    url: string;
+  };
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
